@@ -7,14 +7,14 @@ import type {
   ProjectsInterface,
   SectionHeaderInterface
 } from '@components/shared/interfaces'
-import BaseLayout from '../layouts/BaseLayout.astro'
+import BaseLayout from '@layouts/BaseLayout.astro'
 import Link from '@components/primitives/Link.astro'
 import { siteConfig } from '@config'
 import SectionHeader from '@components/shared/SectionHeader.astro'
-import { Projects } from '../data/projects'
+import { Projects } from '@data/projects'
 import ProjectRow from '@components/content/ProjectRow.astro'
-import { Site } from '../data/kobo'
-import { MediaLinks } from '../data/links'
+import { Site } from '@data/kobo'
+import { MediaLinks } from '@data/links'
 import Principle from '@components/content/Principle.astro'
 import ExperienceEntry from '@components/content/ExperienceEntry.astro'
 import CurrentlyItem from '@components/content/CurrentlyItem.astro'
@@ -170,8 +170,8 @@ const letsBuildLinks: LinkInterface[] = [
         label={featuredProjectSection.label}
         title={featuredProjectSection.title}
         action={featuredProjectSection.action}
+        className="project-row-component"
       />
-      <div class="project-row-component"></div>
       <div class="separation-line"></div>
       {selectedProjects.map((project) => (
         <ProjectRow
