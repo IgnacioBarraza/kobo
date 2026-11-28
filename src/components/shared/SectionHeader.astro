@@ -5,10 +5,10 @@ import Label from './Label.astro'
 
 interface Props extends SectionHeaderInterface {}
 
-const { label, title, action } = Astro.props
+const { label, title, action, className } = Astro.props
 ---
 
-<div class="section-header-container">
+<div class:list={`section-header-container ${className}`}>
   <div class="section-header">
     <Label label={label} />
     <span class="title-section">{title}</span>
