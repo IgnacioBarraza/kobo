@@ -10,7 +10,10 @@
       "@tokens/*": ["./src/styles/tokens/*"],
       "@base/*": ["./src/styles/base/*"],
       "@components/*": ["./src/components/*"],
-      "@config": ["./src/config.ts"]
+      "@config": ["./src/config.ts"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@data/*": ["./src/data/*"],
+      "@interface": ["./src/components/shared/interfaces.ts"]
     }
   }
 }
