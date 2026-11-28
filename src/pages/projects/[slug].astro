@@ -1,0 +1,142 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro'
+import { ArchiveProjects, Projects } from '@data/projects'
+import SectionHeader from '@components/shared/SectionHeader.astro'
+import Breadcrumb from '@components/content/Breadcrumb.astro'
+import type {
+  BreadcrumbInterface,
+  CurrentlyInterface
+} from '@components/shared/interfaces'
+import ProjectMetaItem from '@components/content/ProjectMetaItem.astro'
+import Block from '@components/content/Block.astro'
+import ProjectNavLink from '@components/content/ProjectNavLink.astro'
+import ProjectAction from '@components/primitives/ProjectAction.astro'
+
+export function getStaticPaths() {
+  const allProjects = [...Projects, ...ArchiveProjects]
+
+  return allProjects.map((project, index) => ({
+    params: {
+      slug: project.slug
+    },
+    props: {
+      project,
+      prevProject: allProjects[index - 1] ?? null,
+      nextProject: allProjects[index + 1] ?? null
+    }
+  }))
+}
+
+const { project, prevProject, nextProject } = Astro.props
+
+const breadcrumbLinks: BreadcrumbInterface = {
+  links: [
+    {
+      label: 'Kōbō',
+      href: '/'
+    },
+    {
+      label: 'Projects',
+      href: '/projects/'
+    }
+  ],
+  homeLabel: project.name
+}
+
+const projectMeta: CurrentlyInterface[] = [
+  {
+    label: 'ROLE',
+    values: [project.role]
+  },
+  {
+    label: 'STACK',
+    values: project.general_stack
+  },
+  {
+    label: 'TIMELINE',
+    values: [project.year]
+  }
+]
+
+const githubLink = {
+  label: 'GitHub code',
+  href: project.github
+}
+const demoLink = {
+  label: 'Live demo',
+  href: project.demo
+}
+---
+
+<BaseLayout title={project.name} description={project.overview}>
+  <Breadcrumb
+    links={breadcrumbLinks.links}
+    homeLabel={breadcrumbLinks.homeLabel}
+    className="project-breadcrumb"
+  />
+  <section class="project-info-section">
+    <div class="project-header">
+      <SectionHeader
+        label={`${project.year} · ${project.status.toLocaleUpperCase()}`}
+        title={project.name}
+      />
+
+      <h1 class="project-info-kind">{project.kind}</h1>
+      <div class="project-action-component">
+        <ProjectAction
+          icon="ExternalLink"
+          link={demoLink}
+          className="project-demo"
+        />
+        <ProjectAction
+          icon="Github"
+          link={githubLink}
+          className="project-github"
+        />
+      </div>
+    </div>
+    <div class="separation-line"></div>
+    <div class="project-info-meta-container">
+      {projectMeta.map((meta) => (
+        <ProjectMetaItem label={meta.label} values={meta.values} />
+      ))}
+    </div>
+    <div class="separation-line"></div>
+    <div class="overview-container">
+      <Block label="OVERVIEW" paragraph={project.overview} type="paragraph" />
+    </div>
+    <div class="separation-line"></div>
+    <div class="problem-container">
+      <Block label="PROBLEM" list={project.problem} type="list" />
+    </div>
+    <div class="separation-line"></div>
+    <div class="approach-container">
+      <Block label="APPROACH" list={project.approach} type="list" />
+    </div>
+    <div class="separation-line"></div>
+    <div class="implementation-container">
+      <Block label="IMPLEMENTATION" list={project.implementation} type="list" />
+    </div>
+    <div class="separation-line"></div>
+    <div class="outcome-container">
+      <Block label="OUTCOME" list={project.outcome} type="list" />
+    </div>
+    <div class="separation-line"></div>
+    <div class="project-nav-link-component">
+      {prevProject && (
+        <ProjectNavLink
+          direction="prev"
+          project={prevProject.name}
+          slug={prevProject.slug}
+        />
+      )}
+      {nextProject && (
+        <ProjectNavLink
+          direction="next"
+          project={nextProject.name}
+          slug={nextProject.slug}
+        />
+      )}
+    </div>
+  </section>
+</BaseLayout>
