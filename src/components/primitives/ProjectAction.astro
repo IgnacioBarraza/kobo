@@ -1,0 +1,24 @@
+---
+import { ICON_SIZE } from '@components/shared/icon-sizes'
+import IconButton from './IconButton.astro'
+import type { ProjectActionInterface } from '@components/shared/interfaces'
+interface Props extends ProjectActionInterface {}
+
+const { icon, link, className } = Astro.props
+
+const disabled = link.href === ''
+---
+
+<a
+  href={disabled ? undefined : link.href}
+  target={disabled ? undefined : '_blank'}
+  rel={disabled ? undefined : 'noopener noreferrer'}
+  aria-disabled={disabled ? 'true' : undefined}
+  class:list={['project-action-container', className, { disabled: disabled }]}
+>
+  <IconButton icon={icon} size={ICON_SIZE.md} />
+  <div class="action-link">
+    <span class="action-text">{link.label}</span>
+    <IconButton icon="MoveUpRight" size={ICON_SIZE.sm} />
+  </div>
+</a>
