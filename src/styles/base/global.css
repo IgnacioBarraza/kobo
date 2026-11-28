@@ -22,7 +22,7 @@ body {
 .experience-section,
 .currently-section,
 .lets-build-section {
-  padding: 126px 78px;
+  padding: 126px 80px;
 }
 
 .grid {
@@ -119,7 +119,7 @@ body {
 }
 
 .project-row-component {
-  padding-top: 32px;
+  padding-bottom: 32px;
 }
 
 .philosophy-grid {
@@ -179,4 +179,64 @@ body {
 .lets-build-links {
   display: flex;
   gap: var(--spacing-8);
+}
+
+/* PROJECT SECTION */
+.project-section,
+.featured-project-section,
+.archive-section,
+.project-info-section {
+  padding: 90px 80px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-5xl);
+  color: var(--text-primary);
+  padding-top: var(--spacing-6);
+}
+
+.section-desc {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  padding-top: var(--spacing-12);
+}
+
+.featured-project-header {
+  padding-bottom: var(--spacing-8);
+}
+
+.project-breadcrumb {
+  padding-top: 38px;
+  padding-left: 80px;
+}
+
+.project-info-kind {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  padding: var(--spacing-6) 0;
+}
+
+.project-info-meta-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  padding-top: 33px;
+  padding-bottom: 45px;
+}
+
+.project-nav-link-component {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px;
+  padding: var(--spacing-16) 0;
+}
+
+.project-action-component {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding-bottom: var(--spacing-24);
 }
