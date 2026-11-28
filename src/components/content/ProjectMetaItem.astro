@@ -1,0 +1,16 @@
+---
+import type { CurrentlyInterface } from '@components/shared/interfaces'
+
+interface Props extends CurrentlyInterface {}
+
+const { label, values } = Astro.props
+---
+
+<div class="project-meta-container">
+  <span class="meta-label">{label}</span>
+  <div class="meta-values">
+    {values.map((value) => (
+      <span class="meta-value">{value}</span>
+    ))}
+  </div>
+</div>
