@@ -1,5 +1,5 @@
 ---
-import type { BreadcrumbInterface } from '@components/shared/interfaces'
+import type { BreadcrumbInterface } from '@interface'
 
 interface Props extends BreadcrumbInterface {}
 
@@ -13,7 +13,9 @@ const { links, homeLabel, className } = Astro.props
         <a href={link.href} class="breadcrumb-link">
           {link.label}
         </a>
-        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <span class="breadcrumb-separator" aria-hidden="true">
+          /
+        </span>
       </li>
     ))}
     <li class="breadcrumb-item">

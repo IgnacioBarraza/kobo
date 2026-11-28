@@ -1,4 +1,4 @@
-import type { ProjectsInterface } from '@components/shared/interfaces'
+import type { ProjectsInterface } from '@interface'
 
 export const Projects: ProjectsInterface[] = [
   {

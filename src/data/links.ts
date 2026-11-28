@@ -1,4 +1,4 @@
-import type { LinkInterface } from '@components/shared/interfaces'
+import type { LinkInterface } from '@interface'
 import { Site } from './kobo'
 
 export const MediaLinks: LinkInterface[] = [
