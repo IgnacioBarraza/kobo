@@ -1,0 +1,37 @@
+---
+import type { BlockListItemInterface } from '@components/shared/interfaces'
+
+interface Props extends BlockListItemInterface {}
+
+const { definition, paragraph, list, type } = Astro.props
+---
+
+<div class="block-list-item-container">
+  {type === 'list' &&
+    list &&
+    list.map((item) => (
+      <div class="block-list-type">
+        <span class="item-icon">—</span>
+        <span class="block-list-item">{item}</span>
+      </div>
+    ))}
+  {type === 'paragraph' && (
+    <div class="block-paragraph-type">
+      <p class="block-list-item">{paragraph}</p>
+    </div>
+  )}
+  {type === 'definition' &&
+    definition &&
+    definition.map((def) => (
+      <div class="block-definition-type">
+        <span class="block-definition-concept">{def.concept}</span>
+        <span class="block-list-item">{def.desc}</span>
+      </div>
+    ))}
+  {type === 'list terminal' && (
+    <div class="block-list-terminal-type">
+      <span class="item-icon">—</span>
+      <span class="block-list-item">{list}</span>
+    </div>
+  )}
+</div>

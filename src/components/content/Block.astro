@@ -1,0 +1,21 @@
+---
+import type { BlockInterface } from '@components/shared/interfaces'
+import Label from '@components/shared/Label.astro'
+import BlockListItem from './BlockListItem.astro'
+
+interface Props extends BlockInterface {}
+
+const { label, type, definition, list, paragraph } = Astro.props
+---
+
+<div class="block-container">
+  <Label label={label} />
+  <div class="block-item-component">
+    <BlockListItem
+      type={type}
+      definition={definition}
+      list={list}
+      paragraph={paragraph}
+    />
+  </div>
+</div>
