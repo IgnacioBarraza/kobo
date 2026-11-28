@@ -1,12 +1,15 @@
 ---
 import { icons } from '@lucide/astro'
+import { customIcons } from '@components/icons/custom-icons'
 import type { IconButtonInterface } from '@components/shared/interfaces'
 
 interface Props extends IconButtonInterface {}
 
 const { icon, size } = Astro.props
 
-const Icon = icons[icon]
+const Icon = icon in customIcons
+  ? customIcons[icon as keyof typeof customIcons]
+  : icons[icon as keyof typeof icons]
 ---
 
 <Icon size={size} />
