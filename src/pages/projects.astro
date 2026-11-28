@@ -1,7 +1,54 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
+import ProjectRow from '@components/content/ProjectRow.astro'
+import Label from '@components/shared/Label.astro'
+import SectionHeader from '@components/shared/SectionHeader.astro'
+import BaseLayout from '@layouts/BaseLayout.astro'
+import { ArchiveProjects, Projects } from '@data/projects'
 ---
 
 <BaseLayout title="Features Projects">
-  <h1>Projects</h1>
+  <section class="project-section">
+    <Label label="01 / PROJECTS" />
+    <h1 class="section-title">Work from the workshop.</h1>
+    <p class="section-desc">
+      A small set of projects, each documented the way I would want to read it:
+      the problem, the approach, and what actually shipped.
+    </p>
+  </section>
+  <div class="separation-line"></div>
+  <section class="featured-project-section">
+    <SectionHeader
+      label="02 / FEATURED"
+      title="Featured Projects"
+      className="featured-project-header"
+    />
+    <div class="separation-line"></div>
+    {Projects.map((project) => (
+      <ProjectRow
+        name={project.name}
+        kind={project.kind}
+        stack={project.general_stack}
+        year={project.year}
+        slug={project.slug}
+      />
+    ))}
+  </section>
+  <div class="separation-line"></div>
+  <section class="archive-section">
+    <SectionHeader
+      label="03 / ARCHIVE"
+      title="All Projects"
+      className="featured-project-header"
+    />
+    <div class="separation-line"></div>
+    {ArchiveProjects.map((project) => (
+      <ProjectRow
+        name={project.name}
+        kind={project.kind}
+        stack={project.general_stack}
+        year={project.year}
+        slug={project.slug}
+      />
+    ))}
+  </section>
 </BaseLayout>
