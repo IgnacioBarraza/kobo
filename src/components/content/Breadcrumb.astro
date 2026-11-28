@@ -1,0 +1,25 @@
+---
+import type { BreadcrumbInterface } from '@components/shared/interfaces'
+
+interface Props extends BreadcrumbInterface {}
+
+const { links, homeLabel, className } = Astro.props
+---
+
+<nav aria-label="Breadcrumb" class:list={['breadcrumb', className]}>
+  <ol class="breadcrumb-list">
+    {links.map((link) => (
+      <li class="breadcrumb-item">
+        <a href={link.href} class="breadcrumb-link">
+          {link.label}
+        </a>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      </li>
+    ))}
+    <li class="breadcrumb-item">
+      <span class="breadcrumb-current" aria-current="page">
+        {homeLabel}
+      </span>
+    </li>
+  </ol>
+</nav>
