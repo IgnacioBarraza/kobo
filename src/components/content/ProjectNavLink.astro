@@ -1,0 +1,32 @@
+---
+import { ICON_SIZE } from '@components/shared/icon-sizes'
+import type { ProjectNavLinkInterface } from '@components/shared/interfaces'
+import Label from '@components/shared/Label.astro'
+import { ArrowLeft, ArrowRight } from '@lucide/astro'
+
+interface Props extends ProjectNavLinkInterface {}
+
+const { direction, project, slug } = Astro.props
+const isNext = direction === 'next'
+---
+
+<a
+  class:list={[
+    'project-nav-link-container',
+    isNext ? 'nav-link-next' : 'nav-link-prev'
+  ]}
+  href={`/projects/${slug}/`}
+>
+  {isNext ? (
+    <div class="nav-label next">
+      <Label label="NEXT" />
+      <ArrowRight size={ICON_SIZE.xs} class="nav-icon" />
+    </div>
+  ) : (
+    <div class="nav-label prev">
+      <ArrowLeft size={ICON_SIZE.xs} class="nav-icon" />
+      <Label label="PREVIOUS" />
+    </div>
+  )}
+  <span class="project-nav-name">{project}</span>
+</a>
