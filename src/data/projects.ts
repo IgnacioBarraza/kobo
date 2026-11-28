@@ -47,7 +47,10 @@ export const Projects: ProjectsInterface[] = [
       '740+ users submitted 1,600+ project evaluations during Expo Ciencias 2025, all in one day.',
       'It held a peak of 40+ evaluations per minute.',
       'Organizers got consolidated results and Excel reports as soon as scoring closed, with no manual tallying.'
-    ]
+    ],
+    role: 'Full Stack Developer',
+    github: 'https://github.com/IgnacioBarraza/Hyosei',
+    demo: ''
   },
   {
     name: 'Kōbun',
@@ -87,7 +90,10 @@ export const Projects: ProjectsInterface[] = [
     outcome: [
       'Published as a portable Windows .exe, a Windows installer and a Linux .deb that adds it to the application menu.',
       'Ten light and dark themes with contrast checked by tests, plus a persistent history of the last 50 exports.'
-    ]
+    ],
+    role: 'Full Stack Developer',
+    github: 'https://github.com/IgnacioBarraza/kobun',
+    demo: ''
   },
   {
     name: 'Dotfiles',
@@ -129,6 +135,176 @@ export const Projects: ProjectsInterface[] = [
     outcome: [
       'A new machine is ready for development in a single run, which ends with a summary of the few steps that still need a human, such as the SSH key ready to paste into GitHub.',
       'Three Japanese-inspired themes, switchable with a single symlink, kept consistent between Kitty, Alacritty, Starship and KDE Plasma.'
-    ]
+    ],
+    role: 'Developer',
+    github: 'https://github.com/IgnacioBarraza/dotfiles',
+    demo: ''
+  }
+]
+
+export const ArchiveProjects: ProjectsInterface[] = [
+  {
+    name: 'BlackShark Studios',
+    slug: 'blackshark-studios',
+    kind: 'Studio Web Platform',
+    year: '2024',
+    general_stack: ['React', 'Node.js', 'MySQL'],
+    stack: [
+      'TypeScript',
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Radix UI',
+      'Node.js',
+      'Express',
+      'TypeORM',
+      'MySQL',
+      'Zod',
+      'JWT',
+      'Firebase'
+    ],
+    featured: false,
+    status: 'Archived',
+    overview:
+      'A team-built web platform for a creative studio: a public site showing its services, gallery, tools and collaborations, plus an admin area for managing that content. I was the main contributor on the frontend and built almost all of the backend.',
+    problem: [
+      'The studio’s services, portfolio and collaborations had to be easy for clients to browse, and easy for the team to update without touching code.'
+    ],
+    approach: [
+      'A React SPA backed by its own REST API, with separate layouts for the public site, user accounts and admin.',
+      'A backend organized into routes, controllers and services, with DTOs and Zod validation for every resource.'
+    ],
+    implementation: [
+      'REST API in Node.js, Express and TypeORM over MySQL, covering users and preferences, services, gallery, tools and collaborations.',
+      'Authentication with email and password, Google sign-in and JWT, plus password recovery by email (Nodemailer), automatic logout and rate limiting / slow-down on the API.',
+      'Frontend in React, Vite and TypeScript with Tailwind and Radix UI components, and Firebase for image hosting and deployment.'
+    ],
+    outcome: [
+      'Deployed on Firebase Hosting, and the repository is now archived as read-only.',
+      'Developed with a team of four. I made 266 of roughly 630 frontend commits and 32 of 36 backend commits.'
+    ],
+    role: 'Back End Developer',
+    github: 'https://github.com/IgnacioBarraza/BlackSharkWeb',
+    demo: ''
+  },
+  {
+    name: 'Lazarillo Tech Challenge',
+    slug: 'lazarillo-tech-challenge',
+    kind: 'Technical Challenge',
+    year: '2024',
+    general_stack: ['Angular', 'Leaflet', 'Firebase'],
+    stack: [
+      'TypeScript',
+      'Angular',
+      'RxJS',
+      'Angular Material',
+      'Leaflet',
+      'OpenStreetMap',
+      'Firebase',
+      'Bootstrap'
+    ],
+    featured: false,
+    status: 'Archived',
+    overview:
+      'The technical challenge I completed during the hiring process at Lazarillo (now MapVX): an Angular app for exploring places on an interactive map, with a paginated list and favorites.',
+    problem: [
+      'Build a working, location-based web app in a short time frame, showing frontend architecture, map handling and integration with external data.'
+    ],
+    approach: [
+      'An Angular app built from standalone components, with services kept separate for each concern: map data, place cards and persistence.'
+    ],
+    implementation: [
+      'Interactive Leaflet map with fullscreen mode, fed by place data from OpenStreetMap.',
+      'Place list with pagination and detail cards kept in sync with the map.',
+      'Favorites stored in Firebase through AngularFire, with the UI built in Angular Material and Bootstrap.'
+    ],
+    outcome: [
+      'Deployed and publicly available.',
+      'Part of the hiring process for a role at the company where I have worked since.'
+    ],
+    role: 'Front End Developer',
+    github: 'https://github.com/IgnacioBarraza/Desafio_Tecnico_Lazarillo',
+    demo: ''
+  },
+  {
+    name: 'Deforestación Tamarugal y Pica',
+    slug: 'deforestacion-tamarugal-pica',
+    kind: 'Data Analysis',
+    year: '2025',
+    general_stack: ['Python', 'R', 'Shiny'],
+    stack: [
+      'Python',
+      'pandas',
+      'matplotlib',
+      'seaborn',
+      'SciPy',
+      'Tkinter',
+      'R',
+      'Shiny',
+      'dplyr',
+      'ggplot2'
+    ],
+    featured: false,
+    status: 'Academic',
+    overview:
+      'A university project for a Business Intelligence course, built with Orlando Rojo, that analyzes 2024 deforestation records in the Tamarugal and Pica areas of northern Chile. The same analysis was implemented twice: as a Python desktop app and as an interactive R Shiny web app.',
+    problem: [
+      'Deforestation records arrive as raw spreadsheets that are hard to read without statistical summaries and charts.'
+    ],
+    approach: [
+      'Load the Excel data (tree type, quantity, date), clean it, and present statistics and charts behind a simple interface, so the analysis does not require writing code.'
+    ],
+    implementation: [
+      'Python version: statistical analysis with pandas and SciPy, charts with matplotlib and seaborn, and a Tkinter interface for loading files.',
+      'R version: an interactive Shiny app with dplyr, ggplot2 and DT tables, and Excel export.'
+    ],
+    outcome: [
+      'Two working tools that give the same analysis through a desktop app and a web app.',
+      'A project outside web development, applying data analysis and statistics.'
+    ],
+    role: 'Developer',
+    github: 'https://github.com/IgnacioBarraza/DeforestacionPython',
+    demo: ''
+  },
+  {
+    name: 'Ishin',
+    slug: 'ishin',
+    kind: 'Health PWA',
+    year: '2025',
+    general_stack: ['Next.js', 'React', 'IndexedDB'],
+    stack: [
+      'TypeScript',
+      'Next.js',
+      'React',
+      'NextAuth',
+      'Dexie (IndexedDB)',
+      'Tailwind CSS',
+      'Radix UI',
+      'Recharts',
+      'Framer Motion'
+    ],
+    featured: false,
+    status: 'Discontinued',
+    overview:
+      'A minimalist, Japanese-inspired PWA for organizing personal health information: vital signs, medications, appointments, reminders and medical notes. It makes no diagnoses or recommendations, and only keeps health information organized.',
+    problem: [
+      'Personal health information ends up scattered across papers, apps and memory, and it is sensitive enough that it should not have to live on a third-party server.'
+    ],
+    approach: [
+      'Local-first: all data stays on the user’s device in IndexedDB, so the app works offline and nothing sensitive leaves it.',
+      'A typed service layer for each domain (vitals, medications, appointments, notes, health profile), kept separate from the UI.'
+    ],
+    implementation: [
+      'Next.js App Router with public and protected route groups, and authentication through NextAuth.',
+      'Local database with Dexie and reactive hooks, plus a dashboard with vital-sign charts (Recharts), quick actions and daily reminders.',
+      'Responsive layout with a sidebar on desktop and bottom navigation on mobile.'
+    ],
+    outcome: [
+      'Development stopped after the dashboard, local data layer and authentication were in place.',
+      'A working base in Next.js and React with a local-first architecture.'
+    ],
+    role: 'Full Stack Developer',
+    github: 'https://github.com/IgnacioBarraza/ishin',
+    demo: ''
   }
 ]

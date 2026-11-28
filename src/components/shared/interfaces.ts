@@ -1,4 +1,7 @@
 import type { icons } from '@lucide/astro'
+import type { CustomIconName } from '@components/icons/custom-icons'
+
+export type IconName = keyof typeof icons | CustomIconName
 
 export interface LinkInterface {
   href: string
@@ -9,6 +12,7 @@ export interface SectionHeaderInterface {
   label: string
   title?: string
   action?: LinkInterface
+  className?: string
 }
 
 export interface CurrentlyInterface {
@@ -48,6 +52,9 @@ export interface ProjectsInterface extends ProjectRowInterface {
   approach: string[]
   implementation: string[]
   outcome: string[]
+  role: string
+  github: string
+  demo: string
 }
 
 export interface NavLinkInterface {
@@ -62,6 +69,40 @@ export interface CopyEmailInterface {
 }
 
 export interface IconButtonInterface {
-  icon: keyof typeof icons
+  icon: IconName
   size: number
+}
+
+export interface BreadcrumbInterface {
+  className?: string
+  links: LinkInterface[]
+  homeLabel?: string
+}
+
+export interface BlockListItemInterface {
+  definition?: DefinitionInterface[]
+  list?: string[]
+  paragraph?: string
+  type: 'paragraph' | 'list' | 'definition' | 'list terminal'
+}
+
+interface DefinitionInterface {
+  concept: string
+  desc: string
+}
+
+export interface BlockInterface extends BlockListItemInterface {
+  label: string
+}
+
+export interface ProjectNavLinkInterface {
+  direction: 'prev' | 'next'
+  project: string
+  slug: string
+}
+
+export interface ProjectActionInterface {
+  icon: IconName
+  link: LinkInterface
+  className: string
 }
