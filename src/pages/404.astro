@@ -1,0 +1,34 @@
+---
+import Link from '@components/primitives/Link.astro'
+import Label from '@components/shared/Label.astro'
+import type { LinkInterface } from '@interface'
+import BaseLayout from '@layouts/BaseLayout.astro'
+
+const backHomeLink: LinkInterface = {
+  label: 'Back to home',
+  href: '/'
+}
+
+const exploreProjectLink: LinkInterface = {
+  label: 'Explore projects',
+  href: '/projects/'
+}
+---
+
+<BaseLayout title="Not Found">
+  <div class="not-found-container">
+    <Label label="ERROR / 404" />
+    <div class="page-not-exist">
+      <span class="not-found-number">404</span>
+      <span class="not-found-title">This page doesn't exist.</span>
+      <p class="not-found-desc">
+        The page you're looking for may have moved, been removed, or never
+        existed.
+      </p>
+    </div>
+    <div class="not-found-action-links">
+      <Link link={backHomeLink} type="internal" />
+      <Link link={exploreProjectLink} type="internal" />
+    </div>
+  </div>
+</BaseLayout>

@@ -29,3 +29,11 @@ const props = Astro.props
     <Footer />
   </body>
 </html>
+
+<script>
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey && event.key.toLowerCase() === 'k') {
+      alert('Esto debe ser cambiado mas adelante')
+    }
+  })
+</script>
