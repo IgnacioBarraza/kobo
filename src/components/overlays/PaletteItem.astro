@@ -7,24 +7,25 @@ import { MoveUpRight } from '@lucide/astro'
 interface Props extends PaletteItemInterface {}
 
 const { item, slug, icon, downloadCv, copyEmail } = Astro.props
+const searchText = `${item} ${slug}`.toLowerCase()
 ---
 
 {downloadCv && (
-  <button id="download-cv" class="palette-item-container">
+  <button id="download-cv" class="palette-item-container" data-search={searchText}>
     <span class="palette-item">{item}</span>
     <span class="palette-slug">{slug}</span>
   </button>
 )}
 
 {copyEmail && (
-  <button id="copy-email" class="palette-item-container" data-email={slug}>
+  <button id="copy-email" class="palette-item-container" data-email={slug} data-search={searchText}>
     <span class="palette-item">{item}</span>
     <span class="palette-slug">{slug}</span>
   </button>
 )}
 
 {!downloadCv && !copyEmail && (
-  <a href={slug} class="palette-item-container" target="_blank">
+  <a href={slug} class="palette-item-container" target="_blank" data-search={searchText}>
     <span class="palette-item">{item}</span>
     {icon ? (
       <MoveUpRight size={ICON_SIZE.xs} class="palette-icon" />

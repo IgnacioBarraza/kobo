@@ -685,3 +685,17 @@
 .palette-icon {
   color: var(--text-muted);
 }
+
+/* `hidden` loses against the display rules above, so enforce it */
+.palette-item-container[hidden],
+[data-palette-group][hidden],
+.palette-empty[hidden] {
+  display: none;
+}
+
+.palette-empty {
+  padding: 12px 20px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+}

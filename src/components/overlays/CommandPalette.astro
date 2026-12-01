@@ -10,12 +10,12 @@ import { CommandActions, CommandNavLinks } from '@data/links'
 <div class="command-palette-container">
   <div class="search-container">
     <Search size={ICON_SIZE.md} />
-    <input type="text" placeholder="Search Kōbō…" />
+    <input type="search" placeholder="Search Kōbō…" data-palette-search />
     <Kbd type="escape" />
   </div>
   <div class="separation-line"></div>
   <div class="palette-list">
-    <div class="command-links">
+    <div class="command-links" data-palette-group>
       <div class="command-label">
         <Label label="NAVIGATION" />
       </div>
@@ -29,7 +29,7 @@ import { CommandActions, CommandNavLinks } from '@data/links'
         />
       ))}
     </div>
-    <div class="command-actions">
+    <div class="command-actions" data-palette-group>
       <div class="command-label">
         <Label label="ACTIONS" />
       </div>
@@ -43,5 +43,65 @@ import { CommandActions, CommandNavLinks } from '@data/links'
         />
       ))}
     </div>
+    <p class="palette-empty" data-palette-empty hidden>No results</p>
   </div>
 </div>
+
+<script>
+  const normalize = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .trim()
+
+  function initPaletteSearch() {
+    const palette = document.getElementById('command-palette')
+    const input = palette?.querySelector<HTMLInputElement>('[data-palette-search]')
+    if (!palette || !input) return
+
+    if (input.dataset.initialized === 'true') return
+    input.dataset.initialized = 'true'
+
+    const groups = [...palette.querySelectorAll<HTMLElement>('[data-palette-group]')]
+    const emptyState = palette.querySelector<HTMLElement>('[data-palette-empty]')
+
+    // Normalize each item's search text once instead of on every keystroke
+    const items = [...palette.querySelectorAll<HTMLElement>('[data-search]')].map((element) => ({
+      element,
+      text: normalize(element.dataset.search ?? ''),
+    }))
+
+    function filter(rawQuery: string) {
+      const query = normalize(rawQuery)
+
+      for (const { element, text } of items) {
+        element.hidden = query !== '' && !text.includes(query)
+      }
+
+      let anyVisible = false
+      for (const group of groups) {
+        const hasVisible = group.querySelector('[data-search]:not([hidden])') !== null
+        group.hidden = !hasVisible
+        anyVisible ||= hasVisible
+      }
+
+      if (emptyState) emptyState.hidden = anyVisible
+    }
+
+    input.addEventListener('input', () => filter(input.value))
+
+    // React to the palette opening/closing, no matter which script toggles `is-open`
+    const observer = new MutationObserver(() => {
+      if (palette.classList.contains('is-open')) {
+        input.focus()
+      } else {
+        input.value = ''
+        filter('')
+      }
+    })
+    observer.observe(palette, { attributes: true, attributeFilter: ['class'] })
+  }
+
+  initPaletteSearch()
+</script>
