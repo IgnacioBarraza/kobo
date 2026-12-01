@@ -1,15 +1,32 @@
 ---
 import { Command } from '@lucide/astro'
 import { ICON_SIZE } from '@components/shared/icon-sizes'
+import type { KbdInterface } from '@components/shared/interfaces'
+
+interface Props extends KbdInterface {}
 
 const isApple = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)
+
+const { type = 'default' } = Astro.props
 ---
 
 {isApple ? (
   <div class="kbd">
-    <Command size={ICON_SIZE.xs} />
-    <span>K</span>
+    {type === 'default' ? (
+      <>
+        <Command size={ICON_SIZE.xs} />
+        <span>K</span>
+      </>
+    ) : (
+      <span>ESC</span>
+    )}
   </div>
 ) : (
-  <span class="kbd">CTRL k</span>
+  <>
+    {type === 'default' ? (
+      <span class="kbd">CTRL k</span>
+    ) : (
+      <span class="kbd">ESC</span>
+    )}
+  </>
 )}

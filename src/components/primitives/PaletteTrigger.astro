@@ -3,7 +3,27 @@ import { ICON_SIZE } from '@components/shared/icon-sizes'
 import { Search } from '@lucide/astro'
 ---
 
-<button class="palette-trigger">
+<button class="palette-trigger" id="palette-trigger-btn">
   <Search size={ICON_SIZE.md} />
   <slot />
 </button>
+
+<script>
+  const btn = document.getElementById('palette-trigger-btn')
+  const commandPalette = document.getElementById('command-palette')
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      if (!commandPalette) return
+      commandPalette.classList.add('is-open')
+      commandPalette.querySelector('input')?.focus()
+    })
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (!commandPalette) return
+    if (event.key === 'Escape') {
+      commandPalette.classList.remove('is-open')
+    }
+  })
+</script>
