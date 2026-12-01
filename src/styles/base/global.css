@@ -293,15 +293,13 @@ body {
   display: flex;
 }
 
-/* Lock page scroll while the palette is open (desktop only) */
 @media (min-width: 861px) {
   html:has(.command-palette-component.is-open) {
     overflow: hidden;
-    scrollbar-gutter: stable; /* avoid layout shift when the scrollbar disappears */
+    scrollbar-gutter: stable;
   }
 }
 
-/* The command palette is desktop-only (matches .palette-trigger breakpoint) */
 @media (max-width: 860px) {
   .command-palette-component.is-open {
     display: none;
