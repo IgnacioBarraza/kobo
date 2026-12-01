@@ -1,0 +1,47 @@
+---
+import Kbd from '@components/primitives/Kbd.astro'
+import { ICON_SIZE } from '@components/shared/icon-sizes'
+import Label from '@components/shared/Label.astro'
+import { Search } from '@lucide/astro'
+import PaletteItem from './PaletteItem.astro'
+import { CommandActions, CommandNavLinks } from '@data/links'
+---
+
+<div class="command-palette-container">
+  <div class="search-container">
+    <Search size={ICON_SIZE.md} />
+    <input type="text" placeholder="Search Kōbō…" />
+    <Kbd type="escape" />
+  </div>
+  <div class="separation-line"></div>
+  <div class="palette-list">
+    <div class="command-links">
+      <div class="command-label">
+        <Label label="NAVIGATION" />
+      </div>
+      {CommandNavLinks.map((link) => (
+        <PaletteItem
+          item={link.item}
+          slug={link.slug}
+          icon={link.icon}
+          downloadCv={link.downloadCv}
+          copyEmail={link.copyEmail}
+        />
+      ))}
+    </div>
+    <div class="command-actions">
+      <div class="command-label">
+        <Label label="ACTIONS" />
+      </div>
+      {CommandActions.map((action) => (
+        <PaletteItem
+          item={action.item}
+          slug={action.slug}
+          icon={action.icon}
+          downloadCv={action.downloadCv}
+          copyEmail={action.copyEmail}
+        />
+      ))}
+    </div>
+  </div>
+</div>
