@@ -1,0 +1,88 @@
+---
+import IconButton from '@components/primitives/IconButton.astro'
+import { ICON_SIZE } from '@components/shared/icon-sizes'
+import type { PaletteItemInterface } from '@interface'
+import { MoveUpRight } from '@lucide/astro'
+
+interface Props extends PaletteItemInterface {}
+
+const { item, slug, icon, downloadCv, copyEmail } = Astro.props
+---
+
+{downloadCv && (
+  <button id="download-cv" class="palette-item-container">
+    <span class="palette-item">{item}</span>
+    <span class="palette-slug">{slug}</span>
+  </button>
+)}
+
+{copyEmail && (
+  <button id="copy-email" class="palette-item-container" data-email={slug}>
+    <span class="palette-item">{item}</span>
+    <span class="palette-slug">{slug}</span>
+  </button>
+)}
+
+{!downloadCv && !copyEmail && (
+  <a href={slug} class="palette-item-container" target="_blank">
+    <span class="palette-item">{item}</span>
+    {icon ? (
+      <MoveUpRight size={ICON_SIZE.xs} class="palette-icon" />
+    ) : (
+      <span class="palette-slug">{slug}</span>
+    )}
+  </a>
+)}
+
+<script>
+  function copyEmail() {
+    const button = document.getElementById('copy-email')
+    if (!button) return
+
+    if (button.dataset.initialized === 'true') return
+    button.dataset.initialized = 'true'
+
+    let timeoutId: ReturnType<typeof setTimeout>
+
+    button.addEventListener('click', async () => {
+      const email = button.getAttribute('data-email')
+      if (!email) return
+
+      try {
+        await navigator.clipboard.writeText(email)
+        button.classList.add('copied')
+
+        clearTimeout(timeoutId)
+        timeoutId = setTimeout(() => {
+          button.classList.remove('copied')
+        }, 5000)
+      } catch (error) {
+        console.error('Error al copiar al portapapeles:', error)
+      }
+    })
+  }
+
+  function downloadCv() {
+    const button = document.getElementById('download-cv')
+    if (!button) return
+
+    if (button.dataset.initialized === 'true') return
+    button.dataset.initialized = 'true'
+
+    let timeoutId: ReturnType<typeof setTimeout>
+
+    button.addEventListener('click', async () => {
+      const fileName = 'Ignacio-Cv.pdf'
+      const filePath = '/cv/ignacio_cv.pdf'
+
+      const link = document.createElement('a')
+      link.href = filePath
+      link.download = fileName
+      link.click()
+      console.log('downloading cv...')
+    })
+  }
+
+  downloadCv()
+  copyEmail()
+</script>

@@ -106,3 +106,15 @@ export interface ProjectActionInterface {
   link: LinkInterface
   className: string
 }
+
+export interface KbdInterface {
+  type: 'default' | 'escape'
+}
+
+export interface PaletteItemInterface {
+  item: string
+  slug: string
+  icon: boolean
+  downloadCv: boolean
+  copyEmail?: boolean
+}
