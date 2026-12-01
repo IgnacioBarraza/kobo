@@ -3,6 +3,7 @@ import '@styles/index.css'
 import NavBar from '@components/navbar/NavBar.astro'
 import Footer from '@components/footer/Footer.astro'
 import SEO from '@components/shared/Seo.astro'
+import CommandPalette from '@components/overlays/CommandPalette.astro'
 
 interface Props {
   title?: string
@@ -24,6 +25,9 @@ const props = Astro.props
   <body>
     <NavBar />
     <main class="">
+      <div class="command-palette-component" id="command-palette">
+        <CommandPalette />
+      </div>
       <slot />
     </main>
     <Footer />
@@ -31,9 +35,24 @@ const props = Astro.props
 </html>
 
 <script>
+  const commandPalette = document.getElementById('command-palette')
+  commandPalette?.addEventListener('click', (event) => {
+    if (event.target === commandPalette) {
+      commandPalette.classList.remove('is-open')
+    }
+  })
+
   document.addEventListener('keydown', (event) => {
+    if (!commandPalette) return
+
     if (event.ctrlKey && event.key.toLowerCase() === 'k') {
-      alert('Esto debe ser cambiado mas adelante')
+      event.preventDefault()
+      commandPalette.classList.add('is-open')
+      // commandPalette.querySelector('input')?.focus()
+    }
+
+    if (event.key === 'Escape') {
+      commandPalette.classList.remove('is-open')
     }
   })
 </script>
