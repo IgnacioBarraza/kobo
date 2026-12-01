@@ -699,3 +699,26 @@
   font-size: var(--text-body-sm);
   color: var(--text-muted);
 }
+
+/* KONAMI TOAST */
+.konami-toast-container {
+  width: 300px;
+  padding: 16px 20px;
+  border: var(--border-width-md) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-overlay);
+  background: var(--color-surface);
+}
+
+.konami-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-xs);
+  color: var(--color-accent);
+  padding-bottom: var(--spacing-2);
+}
+
+.konami-desc {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+}

@@ -4,6 +4,7 @@ import NavBar from '@components/navbar/NavBar.astro'
 import Footer from '@components/footer/Footer.astro'
 import SEO from '@components/shared/Seo.astro'
 import CommandPalette from '@components/overlays/CommandPalette.astro'
+import KonamiToast from '@components/overlays/KonamiToast.astro'
 
 interface Props {
   title?: string
@@ -28,6 +29,9 @@ const props = Astro.props
       <div class="command-palette-component" id="command-palette">
         <CommandPalette />
       </div>
+      <div class="konami-toast-component" id="konami-toast">
+        <KonamiToast />
+      </div>
       <slot />
     </main>
     <Footer />
@@ -36,9 +40,17 @@ const props = Astro.props
 
 <script>
   const commandPalette = document.getElementById('command-palette')
+  const konamiToast = document.getElementById('konami-toast')
+
   commandPalette?.addEventListener('click', (event) => {
     if (event.target === commandPalette) {
       commandPalette.classList.remove('is-open')
+    }
+  })
+
+  konamiToast?.addEventListener('click', (event) => {
+    if (event.target === commandPalette) {
+      konamiToast.classList.remove('is-open')
     }
   })
 
@@ -54,4 +66,82 @@ const props = Astro.props
       commandPalette.classList.remove('is-open')
     }
   })
+
+  const konamiCode = [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'b',
+    'a'
+  ]
+
+  let position = 0
+  let resetTimer: ReturnType<typeof setTimeout> | undefined
+
+  document.addEventListener('keydown', (event) => {
+    if (!konamiToast || event.repeat) return
+
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
+
+    if (key === konamiCode[position]) {
+      position++
+    } else {
+      position = key === konamiCode[0] ? 1 : 0
+    }
+
+    clearTimeout(resetTimer)
+    resetTimer = setTimeout(() => {
+      position = 0
+    }, 1000)
+
+    if (position === konamiCode.length) {
+      position = 0
+      logKonamiSecret()
+      konamiToast.classList.add('is-open')
+
+      setTimeout(() => {
+        konamiToast.classList.remove('is-open')
+      }, 10000)
+    }
+
+    if (event.key === 'Escape') {
+      konamiToast.classList.remove('is-open')
+    }
+  })
+
+  function logKonamiSecret() {
+    const accent =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue('--color-accent')
+        .trim() || '#e4572e'
+    const mono = 'font-family: ui-monospace, "JetBrains Mono", monospace;'
+
+    console.log(
+      '%c 秘密 %c ↑ ↑ ↓ ↓ ← → ← → B A ',
+      `${mono} background:${accent}; color:#fff; font-size:14px; font-weight:700; padding:6px 10px; border-radius:4px 0 0 4px;`,
+      `${mono} background:#111; color:${accent}; font-size:14px; padding:6px 10px; border-radius:0 4px 4px 0; letter-spacing:2px;`
+    )
+    console.log(
+      '%c工房へようこそ、職人さん。',
+      `font-size:22px; font-weight:700; color:${accent}; padding:8px 0 2px;`
+    )
+    console.log(
+      '%cWelcome to the workshop, craftsperson.\n' +
+        '%cYou remembered a code from 1986. That kind of curiosity is the whole point here.\n' +
+        'Kaizen (改善): small, relentless improvements — even in the places nobody looks.',
+      `${mono} font-size:13px; color:inherit; font-weight:600;`,
+      `${mono} font-size:12px; color:#888; line-height:1.6;`
+    )
+    console.log(
+      '%c→ next stop: the terminal on /about. Type %chelp%c and see what happens.',
+      `${mono} font-size:12px; color:#888;`,
+      `${mono} font-size:12px; color:${accent}; font-weight:700; background:rgba(127,127,127,.15); padding:1px 6px; border-radius:3px;`,
+      `${mono} font-size:12px; color:#888;`
+    )
+  }
 </script>

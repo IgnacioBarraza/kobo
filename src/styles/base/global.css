@@ -306,4 +306,22 @@ body {
   .command-palette-component.is-open {
     display: none;
   }
+
+  .konami-toast-component.is-open {
+    display: none;
+  }
+}
+
+.konami-toast-component {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-palette);
+  align-items: self-end;
+  justify-content: end;
+  padding: 15px 24px;
+}
+
+.konami-toast-component.is-open {
+  display: flex;
 }
