@@ -3,6 +3,8 @@
   --color-accent-hover: #a93a25;
   --color-on-accent: #fdfcfa;
 
+  --color-scrim: rgb(20 20 18 / var(--opacity-scrim-overlay));
+
   --color-success: #3f7d5a;
   --color-warning: #a66a24;
   --color-error: #b44949;
