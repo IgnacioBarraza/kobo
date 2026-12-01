@@ -655,6 +655,7 @@
   flex-direction: column;
   align-items: self-start;
   justify-content: space-between;
+  padding-bottom: var(--spacing-2);
 }
 
 .palette-item-container {
@@ -686,7 +687,6 @@
   color: var(--text-muted);
 }
 
-/* `hidden` loses against the display rules above, so enforce it */
 .palette-item-container[hidden],
 [data-palette-group][hidden],
 .palette-empty[hidden] {
