@@ -12,9 +12,13 @@ const { period, role, company, desc, stack } = Astro.props
   <div class="experience-entry">
     <p class="experience-role">{role}</p>
     <p class="experience-company">{company}</p>
-    {desc !== null ? null : <p class="experience-desc">{desc}</p>}
-    <div class="experience-stack">
-      {stack && stack.map((item) => <Tag>{item}</Tag>)}
-    </div>
+    {desc !== null ? <p class="experience-desc">{desc}</p> : null}
+    {stack && (
+      <div class="experience-stack">
+        {stack.map((item) => (
+          <Tag>{item}</Tag>
+        ))}
+      </div>
+    )}
   </div>
 </div>

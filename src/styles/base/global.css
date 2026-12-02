@@ -156,7 +156,8 @@ body {
   justify-content: space-between;
 }
 
-.experience-component {
+.experience-component,
+.education-container {
   padding-top: var(--spacing-10);
 }
 
@@ -185,7 +186,8 @@ body {
 .project-section,
 .featured-project-section,
 .archive-section,
-.project-info-section {
+.project-info-section,
+.experience-section {
   padding: 90px 80px;
 }
 
@@ -322,4 +324,10 @@ body {
 
 .konami-toast-component.is-open {
   display: flex;
+}
+
+.professional-section,
+.education-section,
+.additional-section {
+  padding: 160px 80px;
 }

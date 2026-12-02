@@ -1,7 +1,59 @@
 ---
+import Label from '@components/shared/Label.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import SectionHeader from '@components/shared/SectionHeader.astro'
+import { ExperienceData } from '@data/experience'
+import ExperienceEntry from '@components/content/ExperienceEntry.astro'
 ---
 
 <BaseLayout title="Professional Experience">
-  <h1>experience</h1>
+  <section class="experience-section">
+    <Label label="01 / EXPERIENCE" />
+    <h1 class="section-title">Where I've built things.</h1>
+    <p class="section-desc">
+      A short professional history — teams, responsibilities and the kind of
+      engineering work each role asked for.
+    </p>
+  </section>
+  <div class="separation-line"></div>
+  <section class="professional-section">
+    <SectionHeader label="02 / EXPERIENCE" title="Professional timeline" />
+    <div class="experience-component">
+      <div class="separation-line"></div>
+      {ExperienceData.map((entry) => (
+        <ExperienceEntry
+          period={entry.period}
+          role={entry.role}
+          company={entry.company}
+          desc={entry.desc}
+          stack={entry.stack}
+        />
+      ))}
+    </div>
+  </section>
+  <div class="separation-line"></div>
+  <section class="education-section">
+    <SectionHeader label="03 / EDUCATION" title="Education" />
+    <div class="education-container">
+      <div class="separation-line"></div>
+      <ExperienceEntry
+        period="2021 - 2026"
+        role="Civil Engineering in Computer Science"
+        company="Universidad de Tarapacá"
+        desc="Focus on software development, data structures, algorithms, databases, software engineering, and systems architecture"
+      />
+    </div>
+  </section>
+  <div class="separation-line"></div>
+  <section class="additional-section">
+    <SectionHeader label="04 / ADDITIONAL" title="Additional Experience" />
+    <div class="education-container">
+      <div class="separation-line"></div>
+      <ExperienceEntry
+        period="2024 - NOW"
+        role="Freelance Software Engineer"
+        company="Freelance"
+      />
+    </div>
+  </section>
 </BaseLayout>

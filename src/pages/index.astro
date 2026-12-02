@@ -1,7 +1,6 @@
 ---
 import type {
   CurrentlyInterface,
-  ExperienceEntryInterface,
   LinkInterface,
   PrinciplesInterface,
   ProjectsInterface,
@@ -19,6 +18,7 @@ import Principle from '@components/content/Principle.astro'
 import ExperienceEntry from '@components/content/ExperienceEntry.astro'
 import CurrentlyItem from '@components/content/CurrentlyItem.astro'
 import Label from '@components/shared/Label.astro'
+import { ExperienceData } from '@data/experience'
 
 const link: LinkInterface[] = [
   {
@@ -66,37 +66,6 @@ const principles: PrinciplesInterface[] = [
     name: 'Improvement',
     description: 'Keep learning, keep refining.',
     divider: false
-  }
-]
-
-const experienceEntry: ExperienceEntryInterface[] = [
-  {
-    period: '2024 - NOW',
-    role: 'Full Stack Developer',
-    company: 'MapVx',
-    stack: [
-      'Node.js',
-      'TypeScript',
-      'Express',
-      'PostgreSQL',
-      'TypeORM',
-      'Redis',
-      'BullMQ',
-      'AWS',
-      'Docker',
-      'Angular'
-    ]
-  },
-  {
-    period: '2023 - 2024',
-    role: 'Front End Developer',
-    company: 'MapVx',
-    stack: ['Angular', 'TypeScript', 'RxJS', 'Firebase', 'Bootstrap']
-  },
-  {
-    period: 'Mar 2024 - Dec 2024',
-    role: 'Teaching Assistant – Engineering',
-    company: 'Universidad de Tarapacá'
   }
 ]
 
@@ -213,7 +182,7 @@ const letsBuildLinks: LinkInterface[] = [
       />
       <div class="experience-component">
         <div class="separation-line"></div>
-        {experienceEntry.map((entry) => (
+        {ExperienceData.map((entry) => (
           <ExperienceEntry
             period={entry.period}
             role={entry.role}
