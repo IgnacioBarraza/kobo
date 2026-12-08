@@ -1,0 +1,15 @@
+---
+import { CoreStack } from '@data/expertise'
+import ExpertiseStackItem from './ExpertiseStackItem.astro'
+
+const COLUMNS = 3
+---
+
+<div class="expertise-stack-container">
+  {CoreStack.map((stack, i) => (
+    <>
+      {i % COLUMNS === 0 && <div class="separation-line"></div>}
+      <ExpertiseStackItem index={stack.index} name={stack.name} />
+    </>
+  ))}
+</div>

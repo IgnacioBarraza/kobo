@@ -1,0 +1,12 @@
+---
+import type { ExpertiseStackItemInterface } from '@components/shared/interfaces'
+
+interface Props extends ExpertiseStackItemInterface {}
+
+const { index, name } = Astro.props
+---
+
+<div class="stack-item-container">
+  <span class="stack-index">{index} /</span>
+  <span class="stack-name">{name}</span>
+</div>

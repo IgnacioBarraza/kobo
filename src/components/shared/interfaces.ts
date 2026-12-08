@@ -118,3 +118,8 @@ export interface PaletteItemInterface {
   downloadCv: boolean
   copyEmail?: boolean
 }
+
+export interface ExpertiseStackItemInterface {
+  index: string
+  name: string
+}
