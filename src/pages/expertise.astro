@@ -1,7 +1,22 @@
 ---
+import Label from '@components/shared/Label.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import SectionHeader from '@components/shared/SectionHeader.astro'
+import ExpertiseStack from '@components/content/ExpertiseStack.astro'
 ---
 
 <BaseLayout title="Technical Expertise">
-  <h1>Expertise</h1>
+  <section class="hero-section">
+    <Label label="05 / TECHNICAL EXPERTISE" />
+    <h1 class="section-title">Areas of Focus.</h1>
+    <p class="section-desc">
+      Engineering disciplines, technologies, and tools behind the software I
+      build.
+    </p>
+  </section>
+  <div class="separation-line"></div>
+  <section class="core-stack-section">
+    <SectionHeader label="01 / CORE STACK" title="Core stack" />
+    <ExpertiseStack />
+  </section>
 </BaseLayout>

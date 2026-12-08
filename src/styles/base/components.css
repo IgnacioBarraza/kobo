@@ -722,3 +722,32 @@
   font-size: var(--text-body-sm);
   color: var(--text-secondary);
 }
+
+.stack-item-container {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stack-name {
+  font-family: var(--font-sans);
+  font-size: var(--text-heading-xl);
+}
+
+.stack-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-xs);
+  color: var(--text-muted);
+}
+
+.expertise-stack-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 16px;
+  padding-top: var(--spacing-8);
+}
+
+.expertise-stack-container > .separation-line {
+  grid-column: 1 / -1;
+}
