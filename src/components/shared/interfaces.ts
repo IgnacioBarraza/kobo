@@ -123,3 +123,9 @@ export interface ExpertiseStackItemInterface {
   index: string
   name: string
 }
+
+export interface FocusAreaInterface {
+  identifier: ExpertiseStackItemInterface
+  desc: string
+  stack: string[]
+}

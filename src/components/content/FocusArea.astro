@@ -1,0 +1,17 @@
+---
+import type { FocusAreaInterface } from '@interface'
+import ExpertiseStackItem from './ExpertiseStackItem.astro'
+
+interface Props extends FocusAreaInterface {}
+
+const { identifier, desc, stack } = Astro.props
+---
+
+<div class="focus-area-container">
+  <div class="focus-area-separation-line"></div>
+  <ExpertiseStackItem index={identifier.index} name={identifier.name} />
+  <span class="focus-area-desc">{desc}</span>
+  <div class="focus-area-stack-container">
+    {stack && stack.map((item) => <span class="focus-area-stack">{item}</span>)}
+  </div>
+</div>

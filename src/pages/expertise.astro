@@ -3,6 +3,8 @@ import Label from '@components/shared/Label.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import SectionHeader from '@components/shared/SectionHeader.astro'
 import ExpertiseStack from '@components/content/ExpertiseStack.astro'
+import { FocusAreas } from '@data/expertise'
+import FocusArea from '@components/content/FocusArea.astro'
 ---
 
 <BaseLayout title="Technical Expertise">
@@ -19,4 +21,22 @@ import ExpertiseStack from '@components/content/ExpertiseStack.astro'
     <SectionHeader label="01 / CORE STACK" title="Core stack" />
     <ExpertiseStack />
   </section>
+  <div class="separation-line">
+    <section class="focus-area-section">
+      <SectionHeader
+        label="02 / AREAS OF FOCUS"
+        title="Engineering disciplines"
+      />
+
+      <div class="focus-areas">
+        {FocusAreas.map((area) => (
+          <FocusArea
+            identifier={area.identifier}
+            desc={area.desc}
+            stack={area.stack}
+          />
+        ))}
+      </div>
+    </section>
+  </div>
 </BaseLayout>

@@ -751,3 +751,41 @@
 .expertise-stack-container > .separation-line {
   grid-column: 1 / -1;
 }
+
+.focus-area-container {
+  display: flex;
+  flex-direction: column;
+  align-items: self-start;
+  justify-content: center;
+  gap: 20px;
+}
+
+.focus-area-separation-line {
+  width: 100%;
+  border-top: var(--border-width) solid var(--border-color-subtle);
+  padding-top: 12px;
+}
+
+.focus-area-stack-container {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.focus-area-desc {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  color: var(--text-secondary);
+}
+
+.focus-area-stack {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-xs);
+  color: var(--text-secondary);
+}
+
+.focus-area-stack:not(:last-child)::after {
+  content: '·';
+  margin: 0 var(--spacing-1);
+  color: var(--text-secondary);
+}
