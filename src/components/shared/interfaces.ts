@@ -6,6 +6,7 @@ export type IconName = keyof typeof icons | CustomIconName
 export interface LinkInterface {
   href: string
   label: string
+  type: 'internal' | 'external' | 'external quiet'
 }
 
 export interface SectionHeaderInterface {

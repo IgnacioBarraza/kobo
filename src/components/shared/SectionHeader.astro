@@ -16,6 +16,6 @@ const { label, title, action, className } = Astro.props
   {action === undefined ? (
     <span></span>
   ) : (
-    <Link link={action} type="internal" />
+    <Link href={action.href} label={action.label} type="internal" />
   )}
 </div>

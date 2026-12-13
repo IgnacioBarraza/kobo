@@ -23,11 +23,13 @@ import { ExperienceData } from '@data/experience'
 const link: LinkInterface[] = [
   {
     label: 'Explore projects',
-    href: '/projects/'
+    href: '/projects/',
+    type: 'internal'
   },
   {
     label: 'About me',
-    href: '/about/'
+    href: '/about/',
+    type: 'internal'
   }
 ]
 
@@ -36,7 +38,8 @@ const featuredProjectSection: SectionHeaderInterface = {
   title: 'Selected work',
   action: {
     label: 'View all',
-    href: '/projects/'
+    href: '/projects/',
+    type: 'internal'
   }
 }
 
@@ -44,7 +47,8 @@ const experienceSection: SectionHeaderInterface = {
   label: '05 / EXPERIENCE',
   action: {
     label: 'View experience',
-    href: '/experience/'
+    href: '/experience/',
+    type: 'internal'
   }
 }
 
@@ -89,7 +93,8 @@ const currently: CurrentlyInterface[] = [
 const letsBuildLinks: LinkInterface[] = [
   {
     label: "Let's talk",
-    href: '/contact/'
+    href: '/contact/',
+    type: 'internal'
   },
   ...MediaLinks
 ]
@@ -104,7 +109,7 @@ const letsBuildLinks: LinkInterface[] = [
           <h1 class="hero-headline">Building things with intention.</h1>
           <p class="hero-name">Ignacio Barraza</p>
           <p class="hero-desc">{siteConfig.description}</p>
-          <Link link={link[0]} type="internal" />
+          <Link href={link[0].href} label={link[0].label} type={link[0].type} />
         </div>
         <aside class="hero-aside">
           <div class="vertical-line"></div>
@@ -129,7 +134,7 @@ const letsBuildLinks: LinkInterface[] = [
             I work across the stack, with a particular interest in backend
             systems, architecture, and developer tooling.
           </p>
-          <Link link={link[1]} type="internal" />
+          <Link href={link[1].href} label={link[1].label} type={link[1].type} />
         </div>
       </div>
     </section>
@@ -209,10 +214,7 @@ const letsBuildLinks: LinkInterface[] = [
       <p class="lets-build-title">Have something worth building?</p>
       <div class="lets-build-links">
         {letsBuildLinks.map((link) => (
-          <Link
-            link={link}
-            type={link.label === "Let's talk" ? 'internal' : 'external'}
-          />
+          <Link href={link.href} label={link.label} type={link.type} />
         ))}
       </div>
     </section>

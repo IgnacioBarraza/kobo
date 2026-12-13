@@ -4,20 +4,22 @@ import { Site } from './kobo'
 export const MediaLinks: LinkInterface[] = [
   {
     label: 'LinkedIn',
-    href: Site.linkedin
+    href: Site.linkedin,
+    type: 'external'
   },
   {
     label: 'GitHub',
-    href: Site.github
+    href: Site.github,
+    type: 'external'
   }
 ]
 
 export const NavLinks: LinkInterface[] = [
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Experience', href: '/experience/' },
-  { label: 'Expertise', href: '/expertise/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' }
+  { label: 'Projects', href: '/projects/', type: 'internal' },
+  { label: 'Experience', href: '/experience/', type: 'internal' },
+  { label: 'Expertise', href: '/expertise/', type: 'internal' },
+  { label: 'About', href: '/about/', type: 'internal' },
+  { label: 'Contact', href: '/contact/', type: 'internal' }
 ]
 
 export const CommandNavLinks: PaletteItemInterface[] = [

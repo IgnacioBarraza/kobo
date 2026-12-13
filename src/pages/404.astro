@@ -6,12 +6,14 @@ import BaseLayout from '@layouts/BaseLayout.astro'
 
 const backHomeLink: LinkInterface = {
   label: 'Back to home',
-  href: '/'
+  href: '/',
+  type: 'internal'
 }
 
 const exploreProjectLink: LinkInterface = {
   label: 'Explore projects',
-  href: '/projects/'
+  href: '/projects/',
+  type: 'internal'
 }
 ---
 
@@ -27,8 +29,16 @@ const exploreProjectLink: LinkInterface = {
       </p>
     </div>
     <div class="not-found-action-links">
-      <Link link={backHomeLink} type="internal" />
-      <Link link={exploreProjectLink} type="internal" />
+      <Link
+        href={backHomeLink.href}
+        label={backHomeLink.label}
+        type={backHomeLink.type}
+      />
+      <Link
+        href={exploreProjectLink.href}
+        label={exploreProjectLink.label}
+        type={backHomeLink.type}
+      />
     </div>
   </div>
 </BaseLayout>

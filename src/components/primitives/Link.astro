@@ -3,21 +3,18 @@ import { MoveUpRight, MoveRight } from '@lucide/astro'
 import { ICON_SIZE } from '@components/shared/icon-sizes'
 import type { LinkInterface } from '@interface'
 
-interface Props {
-  link: LinkInterface
-  type: 'internal' | 'external' | 'external quiet'
-}
+interface Props extends LinkInterface {}
 
-const { link, type } = Astro.props
+const { href, label, type } = Astro.props
 ---
 
 <a
-  href={link.href}
+  href={href}
   target={type === 'external' ? '_blank' : ''}
   class:list={['link', type === 'external quiet' ? 'external-quiet' : '']}
-  aria-label={link.label}
+  aria-label={label}
 >
-  {link.label}
+  {label}
   {type === 'internal' ? (
     <MoveRight size={ICON_SIZE.sm} />
   ) : (

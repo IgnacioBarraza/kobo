@@ -1,12 +1,14 @@
 ---
 import type { PrinciplesInterface } from '@interface'
 
-interface Props extends PrinciplesInterface {}
+interface Props extends PrinciplesInterface {
+  className?: string
+}
 
-const { item, name, description, divider } = Astro.props
+const { item, name, description, divider, className } = Astro.props
 ---
 
-<div class="principle-container">
+<div class="principle-container" class:list={className}>
   <div class="principle">
     <span class="principle-item">{item}</span>
     <span class="principle-name">{name}</span>

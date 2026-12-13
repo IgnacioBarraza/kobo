@@ -11,7 +11,7 @@ import { MediaLinks } from '@data/links'
   </div>
   <div class="footer-action-btns">
     {MediaLinks.map((link) => (
-      <Link link={link} type="external quiet" />
+      <Link href={link.href} label={link.label} type="external quiet" />
     ))}
   </div>
 </div>
