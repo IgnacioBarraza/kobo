@@ -1,7 +1,10 @@
 import type {
   ExpertiseStackItemInterface,
-  FocusAreaInterface
+  FocusAreaInterface,
+  LinkInterface,
+  PrinciplesInterface
 } from '@components/shared/interfaces'
+import { string } from 'astro:schema'
 
 export const CoreStack: ExpertiseStackItemInterface[] = [
   {
@@ -83,3 +86,55 @@ export const FocusAreas: FocusAreaInterface[] = [
     stack: ['Docker', 'Linux', 'AWS S3', 'Cloudflare', 'CI/CD']
   }
 ]
+
+export const ComplementaryTools = [
+  {
+    name: 'Applications Tools',
+    tools: ['TypeORM', 'Astro']
+  },
+  {
+    name: 'Infrastructure & environments',
+    tools: ['Docker', 'Linux', 'AWS S3', 'Cloudflare']
+  },
+  {
+    name: 'Languages & Frameworks',
+    tools: ['Python', 'Java', 'Spring Boot']
+  }
+]
+
+export const EngineeringPhilosophy: PrinciplesInterface[] = [
+  {
+    item: '01 /',
+    name: 'Clarity',
+    description:
+      'Make complex systems understandable through clear names, explicit boundaries, and readable code.',
+    divider: false
+  },
+  {
+    item: '02 /',
+    name: 'Craftsmanship',
+    description:
+      'Build with intention, from the shape of the domain to the details of an interface.',
+    divider: false
+  },
+  {
+    item: '03 /',
+    name: 'Maintainability',
+    description:
+      'Favor modular structures and well-understood tools that make future changes easier to reason about.',
+    divider: false
+  },
+  {
+    item: '04 /',
+    name: 'Continuous improvement',
+    description:
+      'Keep learning, revisit decisions, and refine the work in small, deliberate steps.',
+    divider: false
+  }
+]
+
+export const MoreExpertiseLink: LinkInterface = {
+  label: 'See the work',
+  href: '/projects',
+  type: 'internal'
+}

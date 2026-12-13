@@ -3,8 +3,11 @@ import Label from '@components/shared/Label.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import SectionHeader from '@components/shared/SectionHeader.astro'
 import ExpertiseStack from '@components/content/ExpertiseStack.astro'
-import { FocusAreas } from '@data/expertise'
+import { FocusAreas, MoreExpertiseLink } from '@data/expertise'
 import FocusArea from '@components/content/FocusArea.astro'
+import { ComplementaryTools, EngineeringPhilosophy } from '@data/expertise'
+import Principle from '@components/content/Principle.astro'
+import Link from '@components/primitives/Link.astro'
 ---
 
 <BaseLayout title="Technical Expertise">
@@ -21,22 +24,69 @@ import FocusArea from '@components/content/FocusArea.astro'
     <SectionHeader label="01 / CORE STACK" title="Core stack" />
     <ExpertiseStack />
   </section>
-  <div class="separation-line">
-    <section class="focus-area-section">
-      <SectionHeader
-        label="02 / AREAS OF FOCUS"
-        title="Engineering disciplines"
-      />
+  <div class="separation-line"></div>
+  <section class="focus-area-section">
+    <SectionHeader
+      label="02 / AREAS OF FOCUS"
+      title="Engineering disciplines"
+    />
 
-      <div class="focus-areas">
-        {FocusAreas.map((area) => (
-          <FocusArea
-            identifier={area.identifier}
-            desc={area.desc}
-            stack={area.stack}
-          />
-        ))}
-      </div>
-    </section>
-  </div>
+    <div class="focus-areas">
+      {FocusAreas.map((area) => (
+        <FocusArea
+          identifier={area.identifier}
+          desc={area.desc}
+          stack={area.stack}
+        />
+      ))}
+    </div>
+  </section>
+  <div class="separation-line"></div>
+  <section class="additional-techs-section">
+    <SectionHeader
+      label="03 / ADDITIONAL TECHNOLOGIES"
+      title="Complementary tools"
+    />
+    <p class="section-desc">
+      A complementary set of tools and languages, used in different contexts
+      rather than as an equal-depth stack.
+    </p>
+
+    <div class="additional-tools-container">
+      {ComplementaryTools.map((tool) => (
+        <div class="complementary-tools-container">
+          <div class="separation-line"></div>
+          <span class="name-tool">{tool.name}</span>
+          <div class="tools-container">
+            {tool.tools.map((item) => (
+              <span class="tool">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <div class="separation-line"></div>
+  <section class="engineering-philosophy-section">
+    <SectionHeader
+      label="04 / ENGINEERING PHILOSOPHY"
+      title="Quiet Design. Strong engineering"
+    />
+    <div class="philosophy-container">
+      {EngineeringPhilosophy.map((philosophy) => (
+        <Principle
+          item={philosophy.item}
+          name={philosophy.name}
+          description={philosophy.description}
+          divider={philosophy.divider}
+          className="philosophy-principle"
+        />
+      ))}
+    </div>
+    <Link
+      href={MoreExpertiseLink.href}
+      label={MoreExpertiseLink.label}
+      type="internal"
+    />
+  </section>
 </BaseLayout>

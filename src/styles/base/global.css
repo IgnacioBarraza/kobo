@@ -329,7 +329,9 @@ body {
 .professional-section,
 .education-section,
 .additional-section,
-.focus-area-section {
+.focus-area-section,
+.additional-techs-section,
+.engineering-philosophy-section {
   padding: 160px 80px;
 }
 
@@ -347,4 +349,48 @@ body {
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 64px;
   padding-top: 32px;
+}
+
+.additional-tools-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 32px;
+}
+
+.complementary-tools-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.name-tool {
+  font-family: var(--font-sans);
+  font-size: var(--text-heading-sm);
+  color: var(--text-primary);
+}
+
+.tool {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-xs);
+  color: var(--text-secondary);
+}
+
+.tool:not(:last-child)::after {
+  content: '·';
+  margin: 0 var(--spacing-1);
+  color: var(--text-secondary);
+}
+
+.philosophy-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.philosophy-principle {
+  border-top: var(--border-width) solid var(--border-color-default);
 }
