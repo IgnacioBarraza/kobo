@@ -5,12 +5,12 @@ export const MediaLinks: LinkInterface[] = [
   {
     label: 'LinkedIn',
     href: Site.linkedin,
-    type: 'external'
+    type: 'external quiet'
   },
   {
     label: 'GitHub',
     href: Site.github,
-    type: 'external'
+    type: 'external quiet'
   }
 ]
 

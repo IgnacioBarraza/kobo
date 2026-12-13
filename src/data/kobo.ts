@@ -4,7 +4,7 @@ export const Site = {
   tagline: 'Quiet design. Strong engineering.',
   author: 'Ignacio Barraza',
   email: 'hola@ignaciobarraza.dev',
-  github: 'https://github.com/ignaciobarraza',
-  linkedin: 'https://www.linkedin.com/in/ignaciobarraza',
+  github: 'https://github.com/IgnacioBarraza',
+  linkedin: 'https://www.linkedin.com/in/ignacio-barraza-rioja',
   cv: '/cv-ignacio-barraza.pdf'
 }

@@ -10,7 +10,7 @@ const { href, label, type } = Astro.props
 
 <a
   href={href}
-  target={type === 'external' ? '_blank' : ''}
+  target={type === 'external' || type === 'external quiet' ? '_blank' : ''}
   class:list={['link', type === 'external quiet' ? 'external-quiet' : '']}
   aria-label={label}
 >
